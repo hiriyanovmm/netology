@@ -15,6 +15,14 @@ k8s-w1    Ready    <none>          67d   v1.33.7   192.168.88.31   <none>       
 k8s-w2    Ready    <none>          19h   v1.33.7   192.168.88.33   <none>        Ubuntu 24.04.1 LTS   6.8.0-155-generic   containerd://2.1.5
 ```
 
+etcd
++------------------+---------+-------+----------------------------+----------------------------+------------+
+|        ID        | STATUS  | NAME  |         PEER ADDRS         |        CLIENT ADDRS        | IS LEARNER |
++------------------+---------+-------+----------------------------+----------------------------+------------+
+| 23c7caaa92b0502e | started | etcd1 | https://192.168.88.32:2380 | https://192.168.88.32:2379 |      false |
++------------------+---------+-------+----------------------------+----------------------------+------------+
+
+
 ``` bash
 kubectl get pods -n kube-system -o wide
 NAME                                       READY   STATUS    RESTARTS       AGE   IP              NODE      NOMINATED NODE   READINESS GATES
