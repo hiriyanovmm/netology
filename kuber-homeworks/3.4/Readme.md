@@ -101,4 +101,4 @@ netology-app-78cdf7f84f-gk4s7   2/2     Running       0          23m
 netology-app-78cdf7f84f-rx6kk   2/2     Running       0          23m
 ```
 
-### Задание 3
+
