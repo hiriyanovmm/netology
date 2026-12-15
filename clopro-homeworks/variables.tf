@@ -1,5 +1,4 @@
 variable "sa_key_file" {
-  description = "Путь к authorized key сервисного аккаунта (JSON)"
   type        = string
   default     = "~/.authorized_key.json"
 }
@@ -50,7 +49,6 @@ variable "nat_ip" {
 }
 
 variable "disk_type" {
-  description = "Тип загрузочного диска: network-hdd | network-ssd | network-ssd-nonreplicated"
   type        = string
   default     = "network-hdd"
 }
