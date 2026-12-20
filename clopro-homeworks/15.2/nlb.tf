@@ -1,4 +1,5 @@
 resource "yandex_lb_network_load_balancer" "nlb" {
+  count = var.lb_mode == "nlb" ? 1 : 0
   name = "lamp-nlb"
 
   listener {
