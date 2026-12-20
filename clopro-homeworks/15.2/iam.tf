@@ -5,12 +5,15 @@ resource "yandex_iam_service_account" "ig" {
 locals {
   ig_roles = [
     "compute.editor",
+    "vpc.user",
+    "vpc.publicAdmin",
+    "iam.serviceAccounts.user",
     "load-balancer.editor",
     "alb.editor",
-    "vpc.user",
     "storage.editor",
   ]
 }
+
 
 resource "yandex_resourcemanager_folder_iam_member" "ig" {
   for_each  = toset(local.ig_roles)
