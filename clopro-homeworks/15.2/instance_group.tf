@@ -73,11 +73,17 @@ resource "yandex_compute_instance_group" "lamp" {
     }
   }
 
-  load_balancer {
-    target_group_name = "lamp-nlb-tg"
+  dynamic "load_balancer" {
+    for_each = var.lb_mode == "nlb" ? [1] : []
+    content {
+      target_group_name = "lamp-nlb-tg"
+    }
   }
 
-  application_load_balancer {
-    target_group_name = "lamp-alb-tg"
+  dynamic "application_load_balancer" {
+    for_each = var.lb_mode == "alb" ? [1] : []
+    content {
+      target_group_name = "lamp-alb-tg"
+    }
   }
 }
