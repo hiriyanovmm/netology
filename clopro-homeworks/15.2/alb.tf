@@ -1,5 +1,6 @@
 resource "yandex_alb_backend_group" "bg" {
-  name = "lamp-bg"
+  count = var.lb_mode == "alb" ? 1 : 0
+  name  = "lamp-bg"
 
   http_backend {
     name             = "b1"
@@ -18,24 +19,27 @@ resource "yandex_alb_backend_group" "bg" {
 }
 
 resource "yandex_alb_http_router" "router" {
-  name = "lamp-router"
+  count = var.lb_mode == "alb" ? 1 : 0
+  name  = "lamp-router"
 }
 
 resource "yandex_alb_virtual_host" "vh" {
+  count          = var.lb_mode == "alb" ? 1 : 0
   name           = "lamp-vh"
-  http_router_id = yandex_alb_http_router.router.id
+  http_router_id = yandex_alb_http_router.router[0].id
 
   route {
     name = "root"
     http_route {
       http_route_action {
-        backend_group_id = yandex_alb_backend_group.bg.id
+        backend_group_id = yandex_alb_backend_group.bg[0].id
       }
     }
   }
 }
 
 resource "yandex_alb_load_balancer" "alb" {
+  count              = var.lb_mode == "alb" ? 1 : 0
   name               = "lamp-alb"
   network_id         = yandex_vpc_network.net.id
   security_group_ids = [yandex_vpc_security_group.sg.id]
@@ -57,7 +61,7 @@ resource "yandex_alb_load_balancer" "alb" {
     }
     http {
       handler {
-        http_router_id = yandex_alb_http_router.router.id
+        http_router_id = yandex_alb_http_router.router[0].id
       }
     }
   }
