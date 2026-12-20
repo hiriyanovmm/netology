@@ -42,3 +42,12 @@ variable "vm_count" {
   type    = number
   default = 3
 }
+
+variable "lb_mode" {
+  type    = string
+  default = "nlb"
+  validation {
+    condition     = contains(["nlb", "alb"], var.lb_mode)
+    error_message = "lb_mode must be nlb or alb."
+  }
+}
